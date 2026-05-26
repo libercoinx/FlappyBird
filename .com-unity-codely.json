@@ -1,9 +1,9 @@
 {
-  "unity_port": 65371,
+  "unity_port": -1,
   "created_date": "2026-05-26T08:38:13.8336260Z",
   "project_path": "D:/KikiioFiles/program/unity/FlappyBird/Assets",
   "reloading": false,
-  "reason": "ready",
+  "reason": "stopped",
   "seq": 1,
-  "last_heartbeat": "2026-05-26T14:30:59.6744456Z"
+  "last_heartbeat": "2026-05-26T14:40:16.8026589Z"
 }

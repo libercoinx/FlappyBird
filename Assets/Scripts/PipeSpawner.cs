@@ -40,6 +40,39 @@ public class PipeSpawner : MonoBehaviour
 
         float y = Random.Range(minY, maxY);
         Vector3 spawnPosition = new Vector3(transform.position.x, y, 0f);
-        Instantiate(pipePairPrefab, spawnPosition, Quaternion.identity);
+        GameObject pipePair = Instantiate(pipePairPrefab, spawnPosition, Quaternion.identity);
+        EnsureScoreZone(pipePair);
+    }
+
+    private void EnsureScoreZone(GameObject pipePair)
+    {
+        Transform scoreTransform = pipePair.transform.Find("ScoreZone");
+        if (scoreTransform == null)
+        {
+            GameObject scoreObj = new GameObject("ScoreZone");
+            scoreObj.transform.SetParent(pipePair.transform, false);
+            scoreTransform = scoreObj.transform;
+        }
+
+        GameObject scoreZone = scoreTransform.gameObject;
+        scoreZone.tag = "Score";
+        scoreTransform.localPosition = Vector3.zero;
+
+        BoxCollider2D trigger = scoreZone.GetComponent<BoxCollider2D>();
+        if (trigger == null)
+        {
+            trigger = scoreZone.AddComponent<BoxCollider2D>();
+        }
+
+        trigger.isTrigger = true;
+        if (trigger.size == Vector2.zero)
+        {
+            trigger.size = new Vector2(1f, 3f);
+        }
+
+        if (scoreZone.GetComponent<ScoreZone>() == null)
+        {
+            scoreZone.AddComponent<ScoreZone>();
+        }
     }
 }
