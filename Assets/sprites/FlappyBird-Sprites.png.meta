@@ -340,7 +340,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FlappyBird-Sprites_10
+      name: start-0
       rect:
         serializedVersion: 2
         x: 295
@@ -361,7 +361,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FlappyBird-Sprites_11
+      name: start-1
       rect:
         serializedVersion: 2
         x: 329
@@ -382,7 +382,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FlappyBird-Sprites_12
+      name: gameover-0
       rect:
         serializedVersion: 2
         x: 395
@@ -403,7 +403,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FlappyBird-Sprites_13
+      name: gameover-1
       rect:
         serializedVersion: 2
         x: 449
@@ -1841,10 +1841,6 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      FlappyBird-Sprites_10: -988231491
-      FlappyBird-Sprites_11: -799432238
-      FlappyBird-Sprites_12: -1557833935
-      FlappyBird-Sprites_13: -46605926
       FlappyBird-Sprites_14: 587472529
       FlappyBird-Sprites_15: 91952196
       FlappyBird-Sprites_16: -194570164
@@ -1922,8 +1918,12 @@ TextureImporter:
       bird-0: -1271521284
       bird-1: -1772775860
       bird-2: 1877471159
+      gameover-0: -1557833935
+      gameover-1: -46605926
       pipe-bottom: 458271261
       pipe-top: 919975381
+      start-0: -988231491
+      start-1: -799432238
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   doOverrideTextureManagerOperations: 0
