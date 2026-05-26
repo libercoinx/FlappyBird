@@ -1,0 +1,39 @@
+﻿# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Mm]emoryCaptures/
+[Uu]ser[Ss]ettings/
+
+# Addressables generated files
+[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+
+# IDE files
+.vscode/
+.vs/
+.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+
+# Unity3D generated meta file for Editor settings
+*.pidb.meta
+*.pdb.meta
+
+# Unity crashes
+sysinfo.txt
+
+# Build system files
+.gradle/
+
+# OS files
+.DS_Store
+Thumbs.db
