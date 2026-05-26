@@ -18,7 +18,7 @@ public class ScoreZone : MonoBehaviour
             return;
         }
 
-        if (other.GetComponent<BirdController>() == null)
+        if (other.GetComponentInParent<BirdController>() == null)
         {
             return;
         }

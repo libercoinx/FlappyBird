@@ -6,6 +6,9 @@ public class UIManager : MonoBehaviour
 {
     public static UIManager Instance { get; private set; }
 
+    [Header("Auto Bind")]
+    public bool autoBindByName = true;
+
     [Header("Panels")]
     public GameObject readyPanel;
     public GameObject playingPanel;
@@ -26,6 +29,7 @@ public class UIManager : MonoBehaviour
         }
 
         Instance = this;
+        TryAutoBind();
     }
 
     private void Start()
@@ -78,6 +82,8 @@ public class UIManager : MonoBehaviour
 
     private void SetPanelStates(bool readyActive, bool playingActive, bool gameOverActive)
     {
+        TryAutoBind();
+
         if (readyPanel != null)
         {
             readyPanel.SetActive(readyActive);
@@ -92,5 +98,66 @@ public class UIManager : MonoBehaviour
         {
             gameOverPanel.SetActive(gameOverActive);
         }
+    }
+
+    private void TryAutoBind()
+    {
+        if (!autoBindByName)
+        {
+            return;
+        }
+
+        if (readyPanel == null)
+        {
+            readyPanel = FindInScene("ReadyPanel");
+        }
+
+        if (playingPanel == null)
+        {
+            playingPanel = FindInScene("PlayingPanel");
+        }
+
+        if (gameOverPanel == null)
+        {
+            gameOverPanel = FindInScene("GameOverPanel");
+            if (gameOverPanel == null)
+            {
+                gameOverPanel = FindInScene("GameoverPanel");
+            }
+        }
+    }
+
+    private GameObject FindInScene(string targetName)
+    {
+        GameObject[] roots = gameObject.scene.GetRootGameObjects();
+        for (int i = 0; i < roots.Length; i++)
+        {
+            Transform found = FindChildRecursive(roots[i].transform, targetName);
+            if (found != null)
+            {
+                return found.gameObject;
+            }
+        }
+
+        return null;
+    }
+
+    private Transform FindChildRecursive(Transform root, string targetName)
+    {
+        if (root.name == targetName)
+        {
+            return root;
+        }
+
+        for (int i = 0; i < root.childCount; i++)
+        {
+            Transform found = FindChildRecursive(root.GetChild(i), targetName);
+            if (found != null)
+            {
+                return found;
+            }
+        }
+
+        return null;
     }
 }
